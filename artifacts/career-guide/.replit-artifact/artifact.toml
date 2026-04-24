@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Career Guide"
+title = "EduPath Africa"
 version = "1.0.0"
 id = "artifacts/career-guide"
 router = "path"

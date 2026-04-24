@@ -8,6 +8,7 @@ import { Scholarships } from "@/components/sections/scholarships";
 import { Courses } from "@/components/sections/courses";
 import { Stats } from "@/components/sections/stats";
 import { Tools } from "@/components/sections/tools";
+import { Compare } from "@/components/sections/compare";
 import { CareerPack } from "@/components/sections/career-pack";
 
 export function Footer() {
@@ -16,14 +17,14 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-8 max-w-6xl text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <div className="bg-primary text-primary-foreground w-6 h-6 rounded flex items-center justify-center font-bold text-sm">
-            C
+            E
           </div>
           <span className="font-serif font-bold text-lg tracking-tight text-foreground">
-            CareerGuide
+            EduPath <span className="text-primary">Africa</span>
           </span>
         </div>
         <p className="text-sm text-muted-foreground">
-          Empowering Kenyan graduates to find their path. Your future starts here.
+          Empowering African students to find their path. Your future starts here.
         </p>
       </div>
     </footer>
@@ -41,6 +42,7 @@ export default function Home() {
         <Stats />
         <Tools />
         <Careers />
+        <Compare />
         <Courses />
         <Recommender />
         <Scholarships />

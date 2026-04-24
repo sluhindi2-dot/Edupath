@@ -175,7 +175,7 @@ export function generateCareerGuidePdf(career: Career) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   const next = doc.splitTextToSize(
-    "Pick one resource above and start this week. Talk to someone already working in this field. Use the Career Guide app to find universities that match your grade and budget.",
+    "Pick one resource above and start this week. Talk to someone already working in this field. Use the EduPath Africa app to find universities that match your grade and budget.",
     CONTENT_WIDTH - 10
   );
   doc.text(next, MARGIN_X + 5, y + 14);
@@ -196,7 +196,7 @@ function addFooter(doc: jsPDF) {
   setText(doc, MUTED);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
-  doc.text("Career Guide  |  Built for Kenyan students", MARGIN_X, PAGE_HEIGHT - 8);
+  doc.text("EduPath Africa  |  Built for African students", MARGIN_X, PAGE_HEIGHT - 8);
   doc.text(
     `Page ${currentPage} of ${pageCount}`,
     PAGE_WIDTH - MARGIN_X,

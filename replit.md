@@ -26,11 +26,11 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
 
-## Career Guide artifact (`artifacts/career-guide`)
+## EduPath Africa artifact (`artifacts/career-guide`)
 
-Frontend-only React + Vite + Tailwind v4 + shadcn app for Kenyan KCSE graduates.
+Frontend-only React + Vite + Tailwind v4 + shadcn app branded as "EduPath Africa", targeted at Kenyan KCSE graduates. Directory name kept as `career-guide` for stability; product/UI name is "EduPath Africa".
 
-Sections (rendered in `src/pages/home.tsx`, in order): Hero, Profile, DreamPath, Stats, Tools (Quiz + Coach), Careers, Courses, Recommender, Scholarships, CareerPack.
+Sections (rendered in `src/pages/home.tsx`, in order): Hero, Profile, DreamPath, Stats, Tools (Quiz + Coach), Careers, Compare, Courses, Recommender, Scholarships, CareerPack.
 
 - `src/data/index.ts` — `CAREERS` (each has `roles`, `course`, and full `guide`), `UNIVERSITIES`, `SCHOLARSHIPS`, `GRADES`.
 - `src/hooks/use-profile.ts` — localStorage-backed `useProfile`, `useStats`, `useCourseProgress`, `trackActivity`. Keys: `careerguide.profile.v1`, `careerguide.stats.v1`, `careerguide.progress.v1`, `careerguide.pack.v1`. Custom event `careerguide:storage` syncs hooks across components.
