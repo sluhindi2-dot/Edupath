@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Briefcase, BookOpen, CheckCircle } from "lucide-react";
+import { Search, Briefcase, BookOpen, CheckCircle, Download } from "lucide-react";
 import { CAREERS, Career } from "@/data";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { generateCareerGuidePdf } from "@/lib/career-pdf";
 
 export function Careers() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -78,6 +80,22 @@ export function Careers() {
                             Study Tips
                           </h4>
                           <p className="text-sm text-muted-foreground">{career.studyTips}</p>
+                        </div>
+                        <div className="pt-2">
+                          <Button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              generateCareerGuidePdf(career);
+                            }}
+                            className="w-full sm:w-auto gap-2"
+                          >
+                            <Download className="w-4 h-4" />
+                            Download Career Guide (PDF)
+                          </Button>
+                          <p className="text-xs text-muted-foreground mt-2">
+                            A printable folder with the full career path, salary, employers, and free study resources.
+                          </p>
                         </div>
                       </div>
                     </CollapsibleContent>
