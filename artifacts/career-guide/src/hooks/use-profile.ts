@@ -86,7 +86,11 @@ export type ActivityEvent =
   | { type: "career-opened"; id: string }
   | { type: "guide-downloaded"; id: string }
   | { type: "recommendation-run" }
-  | { type: "lesson-completed" };
+  | { type: "lesson-completed" }
+  | { type: "quiz-taken" }
+  | { type: "coach-asked" }
+  | { type: "pack-downloaded" }
+  | { type: "path-viewed" };
 
 export function trackActivity(event: ActivityEvent) {
   const stats = readJson<Stats>(STATS_KEY, EMPTY_STATS);

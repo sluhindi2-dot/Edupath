@@ -1,11 +1,14 @@
 import { Header } from "@/components/layout/header";
 import { Hero } from "@/components/sections/hero";
 import { Profile } from "@/components/sections/profile";
+import { DreamPath } from "@/components/sections/dream-path";
 import { Careers } from "@/components/sections/careers";
 import { Recommender } from "@/components/sections/recommender";
 import { Scholarships } from "@/components/sections/scholarships";
 import { Courses } from "@/components/sections/courses";
 import { Stats } from "@/components/sections/stats";
+import { Tools } from "@/components/sections/tools";
+import { CareerPack } from "@/components/sections/career-pack";
 
 export function Footer() {
   return (
@@ -34,11 +37,14 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Profile />
+        <DreamPath />
         <Stats />
+        <Tools />
         <Careers />
         <Courses />
         <Recommender />
         <Scholarships />
+        <CareerPack />
       </main>
       <Footer />
     </div>

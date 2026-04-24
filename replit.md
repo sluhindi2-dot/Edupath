@@ -30,13 +30,16 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 
 Frontend-only React + Vite + Tailwind v4 + shadcn app for Kenyan KCSE graduates.
 
-Sections (rendered in `src/pages/home.tsx`): Hero, Profile, Stats, Careers, Courses, Recommender, Scholarships.
+Sections (rendered in `src/pages/home.tsx`, in order): Hero, Profile, DreamPath, Stats, Tools (Quiz + Coach), Careers, Courses, Recommender, Scholarships, CareerPack.
 
 - `src/data/index.ts` — `CAREERS` (each has `roles`, `course`, and full `guide`), `UNIVERSITIES`, `SCHOLARSHIPS`, `GRADES`.
-- `src/hooks/use-profile.ts` — localStorage-backed `useProfile`, `useStats`, `useCourseProgress`, `trackActivity`. Keys: `careerguide.profile.v1`, `careerguide.stats.v1`, `careerguide.progress.v1`. Custom event `careerguide:storage` syncs hooks across components.
+- `src/hooks/use-profile.ts` — localStorage-backed `useProfile`, `useStats`, `useCourseProgress`, `trackActivity`. Keys: `careerguide.profile.v1`, `careerguide.stats.v1`, `careerguide.progress.v1`, `careerguide.pack.v1`. Custom event `careerguide:storage` syncs hooks across components.
 - `src/lib/career-pdf.ts` — `generateCareerGuidePdf` builds a multi-page PDF guide via `jspdf`.
 - `src/components/sections/profile.tsx` — name / KCSE grade / interest form.
+- `src/components/sections/dream-path.tsx` — personalized 5-step roadmap that uses the saved profile.
 - `src/components/sections/courses.tsx` — featured micro-course matched to user's interest, plus other course tiles.
-- `src/components/sections/stats.tsx` — activity dashboard tiles fed by `trackActivity` calls.
+- `src/components/sections/stats.tsx` — activity dashboard tiles + Achievements badge tier row.
+- `src/components/sections/quiz.tsx` + `coach.tsx` + `tools.tsx` — one-question quiz and rule-based AI coach (keyword matching), rendered side-by-side under Tools.
+- `src/components/sections/career-pack.tsx` — downloads a JSON pack of all data + user state for offline use.
 
 Typecheck: `pnpm --filter @workspace/career-guide run typecheck`.

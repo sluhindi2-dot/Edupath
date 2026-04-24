@@ -1,7 +1,15 @@
 import { motion } from "framer-motion";
-import { BarChart3, Compass, Download, Search, BookCheck } from "lucide-react";
+import { BarChart3, Compass, Download, Search, BookCheck, Trophy, Sparkles, Rocket, Crown } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useStats } from "@/hooks/use-profile";
+
+const BADGES = [
+  { threshold: 1, label: "First Step", icon: Sparkles, hint: "Take your first action" },
+  { threshold: 5, label: "Explorer", icon: Compass, hint: "5 actions" },
+  { threshold: 10, label: "Future Leader", icon: Trophy, hint: "10 actions" },
+  { threshold: 20, label: "Career Master", icon: Rocket, hint: "20 actions" },
+  { threshold: 35, label: "Pathfinder", icon: Crown, hint: "35 actions" },
+] as const;
 
 export function Stats() {
   const stats = useStats();
@@ -73,8 +81,41 @@ export function Stats() {
             ))}
           </div>
 
-          <div className="mt-4 flex items-center justify-between flex-wrap gap-2 text-xs text-muted-foreground">
-            <span>Total actions on this device: {stats.actions}</span>
+          <div className="mt-6">
+            <div className="flex items-center gap-2 mb-3">
+              <Trophy className="w-4 h-4 text-secondary" />
+              <h3 className="text-sm font-bold uppercase tracking-wider">Achievements</h3>
+              <span className="ml-auto text-xs text-muted-foreground">
+                {stats.actions} total actions
+              </span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              {BADGES.map((badge) => {
+                const earned = stats.actions >= badge.threshold;
+                return (
+                  <div
+                    key={badge.label}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs transition-colors ${
+                      earned
+                        ? "bg-secondary/10 border-secondary/30 text-foreground"
+                        : "bg-muted/30 border-border/40 text-muted-foreground"
+                    }`}
+                  >
+                    <badge.icon
+                      className={`w-4 h-4 flex-shrink-0 ${
+                        earned ? "text-secondary" : "text-muted-foreground/50"
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <div className={`font-bold truncate ${earned ? "" : "opacity-60"}`}>
+                        {badge.label}
+                      </div>
+                      <div className="text-[10px] opacity-70 truncate">{badge.hint}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </motion.div>
       </div>
