@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guide App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    padding: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.details {
+    display: none;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Career Guide (Offline Ready)</h2>
+</header>
+
+<div class="container">
+    <input type="text" id="search" placeholder="Search career...">
+
+    <div id="careers"></div>
+</div>
+
+<script>
+// Career data (can expand)
+const careers = [
+    {
+        name: "Medicine",
+        description: "Become a doctor and treat patients.",
+        requirements: "KCSE: Mean Grade A-, Biology A-, Chemistry A-, English B+",
+        study: "Focus on sciences. Practice past papers daily."
+    },
+    {
+        name: "Architecture",
+        description: "Design buildings and structures.",
+        requirements: "KCSE: Mean Grade B+, Maths B+, Physics B",
+        study: "Improve drawing, creativity, and math skills."
+    },
+    {
+        name: "Engineering",
+        description: "Solve problems using science and technology.",
+        requirements: "KCSE: Mean Grade B+, Maths B+, Physics B+",
+        study: "Strong in math and physics. Do practical projects."
+    },
+    {
+        name: "Teaching",
+        description: "Educate and guide learners.",
+        requirements: "KCSE: Mean Grade C+",
+        study: "Develop communication and leadership skills."
+    }
+];
+
+const container = document.getElementById("careers");
+const search = document.getElementById("search");
+
+// Display careers
+function displayCareers(list) {
+    container.innerHTML = "";
+
+    list.forEach((career, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${career.name}</h3>
+            <div class="details" id="details-${index}">
+                <p><b>Description:</b> ${career.description}</p>
+                <p><b>Requirements:</b> ${career.requirements}</p>
+                <p><b>Study Tips:</b> ${career.study}</p>
+            </div>
+        `;
+
+        card.onclick = () => {
+            const details = document.getElementById(`details-${index}`);
+            details.style.display = details.style.display === "block" ? "none" : "block";
+        };
+
+        container.appendChild(card);
+    });
+}
+
+// Search function
+search.addEventListener("input", () => {
+    const value = search.value.toLowerCase();
+    const filtered = careers.filter(c =>
+        c.name.toLowerCase().includes(value)
+    );
+    displayCareers(filtered);
+});
+
+// Initial display
+displayCareers(careers);
+
+// Offline support
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>

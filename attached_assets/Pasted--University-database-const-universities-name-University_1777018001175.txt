@@ -1,0 +1,79 @@
+// University database
+const universities = [
+    {
+        name: "University of Nairobi",
+        location: "kenya",
+        courses: ["Medicine", "Engineering", "Law"],
+        minGrade: "A-",
+        cost: "low",
+        scholarship: "Government + HELB support"
+    },
+    {
+        name: "Kenyatta University",
+        location: "kenya",
+        courses: ["Teaching", "Medicine", "Business"],
+        minGrade: "B+",
+        cost: "low",
+        scholarship: "HELB + internal scholarships"
+    },
+    {
+        name: "Stanford University",
+        location: "abroad",
+        courses: ["Engineering", "Medicine"],
+        minGrade: "A",
+        cost: "high",
+        scholarship: "Full scholarships available for needy students"
+    },
+    {
+        name: "University of Toronto",
+        location: "abroad",
+        courses: ["Engineering", "Business"],
+        minGrade: "A-",
+        cost: "medium",
+        scholarship: "International scholarships available"
+    }
+];
+
+// Simple grade ranking
+const gradeRank = {
+    "A": 5,
+    "A-": 4,
+    "B+": 3,
+    "B": 2,
+    "C+": 1
+};
+
+function recommendUniversity() {
+    const career = document.getElementById("careerInput").value;
+    const grade = document.getElementById("gradeInput").value;
+    const budget = document.getElementById("budgetInput").value;
+    const location = document.getElementById("locationInput").value;
+
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "<h4>Recommended Universities:</h4>";
+
+    const matches = universities.filter(u => {
+        return (
+            u.courses.includes(career) &&
+            gradeRank[grade] >= gradeRank[u.minGrade] &&
+            (budget === "low" ? true : u.cost === budget) &&
+            (location === "any" ? true : u.location === location)
+        );
+    });
+
+    if (matches.length === 0) {
+        resultsDiv.innerHTML += "<p>No matches found. Try improving grades or expanding options.</p>";
+        return;
+    }
+
+    matches.forEach(u => {
+        resultsDiv.innerHTML += `
+            <div class="card">
+                <h4>${u.name}</h4>
+                <p><b>Courses:</b> ${u.courses.join(", ")}</p>
+                <p><b>Minimum Grade:</b> ${u.minGrade}</p>
+                <p><b>Scholarships:</b> ${u.scholarship}</p>
+            </div>
+        `;
+    });
+}
