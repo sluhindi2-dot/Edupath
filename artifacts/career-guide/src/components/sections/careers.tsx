@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Briefcase, BookOpen, CheckCircle, Download } from "lucide-react";
-import { CAREERS, Career } from "@/data";
+import { Search, Briefcase, BookOpen, CheckCircle, Download, Users } from "lucide-react";
+import { CAREERS } from "@/data";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { generateCareerGuidePdf } from "@/lib/career-pdf";
+import { trackActivity } from "@/hooks/use-profile";
 
 export function Careers() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -51,7 +52,10 @@ export function Careers() {
                 <Card className="overflow-hidden border-border/50 hover:border-primary/30 transition-colors">
                   <Collapsible
                     open={expandedCareer === career.id}
-                    onOpenChange={(isOpen) => setExpandedCareer(isOpen ? career.id : null)}
+                    onOpenChange={(isOpen) => {
+                      setExpandedCareer(isOpen ? career.id : null);
+                      if (isOpen) trackActivity({ type: "career-opened", id: career.id });
+                    }}
                   >
                     <CollapsibleTrigger className="w-full text-left p-6 flex flex-col gap-2 hover:bg-muted/30 transition-colors">
                       <div className="flex items-center gap-3">
@@ -81,12 +85,29 @@ export function Careers() {
                           </h4>
                           <p className="text-sm text-muted-foreground">{career.studyTips}</p>
                         </div>
+                        <div>
+                          <h4 className="text-sm font-bold text-foreground flex items-center gap-2 mb-2 uppercase tracking-wider">
+                            <Users className="w-4 h-4 text-secondary" />
+                            Possible Roles
+                          </h4>
+                          <div className="flex flex-wrap gap-2">
+                            {career.roles.map((role) => (
+                              <span
+                                key={role}
+                                className="text-xs font-medium bg-secondary/10 text-secondary-foreground border border-secondary/20 px-2.5 py-1 rounded-full"
+                              >
+                                {role}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                         <div className="pt-2">
                           <Button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               generateCareerGuidePdf(career);
+                              trackActivity({ type: "guide-downloaded", id: career.id });
                             }}
                             className="w-full sm:w-auto gap-2"
                           >

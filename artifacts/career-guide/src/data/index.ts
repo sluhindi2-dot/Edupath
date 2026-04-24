@@ -15,6 +15,8 @@ export type Career = {
   description: string;
   requirements: string;
   studyTips: string;
+  roles: string[];
+  course: { title: string; lessons: string[] };
   guide: CareerGuide;
 };
 
@@ -49,6 +51,17 @@ export const CAREERS: Career[] = [
     description: "Become a doctor and treat patients, saving lives and improving health outcomes in your community.",
     requirements: "KCSE: Mean Grade A-, Biology A-, Chemistry A-, English B+",
     studyTips: "Focus intensely on sciences. Practice past papers daily and join science clubs.",
+    roles: ["General Practitioner", "Surgeon", "Pediatrician", "Pharmacist", "Public Health Officer"],
+    course: {
+      title: "Intro to Medicine",
+      lessons: [
+        "What does a doctor actually do? Day-to-day, specialties, and where they work.",
+        "The KCSE subjects that matter most: Biology, Chemistry, and how to study them effectively.",
+        "Inside medical school: 6 years of MBChB, what each year looks like.",
+        "Internship, registration with KMPDC, and choosing a specialty.",
+        "Career paths beyond clinical practice: research, public health, medical tech."
+      ]
+    },
     guide: {
       overview: "Medicine is one of the most respected and demanding careers in the world. Doctors diagnose, treat, and prevent illness in patients, working in hospitals, clinics, research centers, and communities. In Kenya, the demand for qualified medical professionals is high, particularly in rural and underserved regions.",
       dayInLife: "A typical doctor's day starts early with hospital ward rounds, reviewing patients admitted overnight. The day continues with consultations in outpatient clinics, ordering tests, performing procedures, and updating medical records. Senior doctors also teach medical students and conduct research. Long shifts and on-call nights are common, especially during internship and residency.",
@@ -66,6 +79,17 @@ export const CAREERS: Career[] = [
     description: "Design buildings and structures, shaping the physical environment of tomorrow's cities.",
     requirements: "KCSE: Mean Grade B+, Maths B+, Physics B",
     studyTips: "Improve drawing, creativity, and math skills. Study existing buildings around you.",
+    roles: ["Architect", "Urban Planner", "Interior Designer", "Landscape Architect", "Sustainability Consultant"],
+    course: {
+      title: "Intro to Architecture",
+      lessons: [
+        "What architects actually do — from sketch to skyscraper.",
+        "Build your eye: how to read and analyze the buildings around you.",
+        "Design tools you should learn now: pencil, AutoCAD, SketchUp, Revit.",
+        "The 5-year B.Arch journey and the BORAQS pathway in Kenya.",
+        "Career options: residential, commercial, urban planning, and beyond."
+      ]
+    },
     guide: {
       overview: "Architects blend art, science, and technology to design buildings and spaces that are functional, safe, and beautiful. As Kenya's cities grow rapidly, architects are central to shaping sustainable urban environments, residential developments, and iconic public spaces.",
       dayInLife: "Architects split their time between studio work (sketching, drafting on CAD software, modeling) and site visits to supervise construction. They meet with clients to understand needs, collaborate with engineers and contractors, and ensure designs comply with building codes and budgets.",
@@ -83,6 +107,17 @@ export const CAREERS: Career[] = [
     description: "Solve complex problems using science and technology to build infrastructure, systems, and devices.",
     requirements: "KCSE: Mean Grade B+, Maths B+, Physics B+",
     studyTips: "Strong focus in math and physics. Do practical DIY projects and learn basic coding.",
+    roles: ["Civil Engineer", "Electrical Engineer", "Mechanical Engineer", "Mechatronics Engineer", "Chemical Engineer"],
+    course: {
+      title: "Intro to Engineering",
+      lessons: [
+        "What engineers do and the major branches: civil, electrical, mechanical, chemical, software.",
+        "Why math and physics matter: the foundations every engineer needs.",
+        "Hands-on practice: simple Arduino projects and DIY experiments to start now.",
+        "Inside engineering school: 5-year curriculum and what to expect each year.",
+        "Becoming a Professional Engineer: EBK registration and career growth."
+      ]
+    },
     guide: {
       overview: "Engineers design, build, and maintain the systems that power modern life - from roads and bridges to power grids, water systems, and electronics. Kenya's Vision 2030 and major infrastructure projects mean engineers are in constant demand across civil, electrical, mechanical, and software disciplines.",
       dayInLife: "An engineer's day depends on their specialty. Civil engineers visit construction sites and review designs. Electrical engineers test circuits and supervise installations. Mechanical engineers work on machinery and manufacturing lines. All engineers spend significant time analyzing data, drafting reports, and collaborating with multi-disciplinary teams.",
@@ -100,6 +135,17 @@ export const CAREERS: Career[] = [
     description: "Educate and guide the next generation of learners, shaping the future of the nation.",
     requirements: "KCSE: Mean Grade C+",
     studyTips: "Develop communication, empathy, and leadership skills. Volunteer to tutor younger students.",
+    roles: ["Primary Teacher", "Secondary Teacher", "ECDE Teacher", "University Lecturer", "Curriculum Developer"],
+    course: {
+      title: "Intro to Teaching",
+      lessons: [
+        "Why teaching matters and the kinds of teachers Kenya needs today.",
+        "The CBC curriculum and what it means for new teachers.",
+        "B.Ed vs Diploma: choosing your training path.",
+        "TSC registration and how to land your first posting.",
+        "Growing beyond the classroom: leadership, edtech, and curriculum design."
+      ]
+    },
     guide: {
       overview: "Teachers shape minds and futures. Whether at primary, secondary, or tertiary level, teaching is one of the most impactful careers - especially in Kenya where the new CBC curriculum has expanded opportunities. Beyond the classroom, teachers can move into curriculum development, education management, and counseling.",
       dayInLife: "Teachers prepare lesson plans, deliver classes, mark assignments, supervise extracurricular activities, and meet with parents. Effective teachers also offer guidance and counseling, run clubs, and continually learn new pedagogical methods.",
@@ -117,6 +163,17 @@ export const CAREERS: Career[] = [
     description: "Advocate for justice, defend rights, and navigate the complex legal systems to help individuals and corporations.",
     requirements: "KCSE: Mean Grade B+, English B+, History B",
     studyTips: "Read widely, participate in debate clubs, and practice critical thinking and writing.",
+    roles: ["Advocate / Litigator", "Corporate Lawyer", "Public Prosecutor", "Legal Advisor", "Magistrate / Judge"],
+    course: {
+      title: "Intro to Law",
+      lessons: [
+        "What lawyers really do — courtroom myths vs reality.",
+        "The Kenyan legal system: Constitution, courts, and devolution.",
+        "How to read a case and think like a lawyer.",
+        "LLB, KSL, and pupillage: the road to becoming an Advocate.",
+        "Specialties to consider: corporate, criminal, human rights, IP, family."
+      ]
+    },
     guide: {
       overview: "Lawyers interpret and apply the law to protect rights and resolve disputes. Kenya has a vibrant legal sector with opportunities in litigation, corporate law, human rights, public service, and academia. The 2010 Constitution opened up new fields like devolution and constitutional law.",
       dayInLife: "Lawyers research cases, draft legal documents, meet clients, negotiate settlements, and appear in court. Corporate lawyers spend more time in offices reviewing contracts, while litigators are frequently in court. Long hours during trials are common.",
@@ -134,6 +191,17 @@ export const CAREERS: Career[] = [
     description: "Build software, apps, and systems that power the modern digital world.",
     requirements: "KCSE: Mean Grade B, Maths B",
     studyTips: "Start coding early using free online resources. Build small projects to test your skills.",
+    roles: ["Software Engineer", "Mobile App Developer", "Data Scientist", "DevOps Engineer", "Product Manager"],
+    course: {
+      title: "Intro to Software Engineering",
+      lessons: [
+        "What software engineers do and where they work in Kenya and remotely.",
+        "Pick your first language: HTML/CSS, then JavaScript or Python.",
+        "Build something real: your first website in one weekend.",
+        "Learn Git and GitHub: version control basics.",
+        "Land your first job: portfolios, internships, and bootcamps vs degrees."
+      ]
+    },
     guide: {
       overview: "Software engineers design and build the apps, websites, and systems that run the modern world. Kenya has emerged as a tech hub (Silicon Savannah) with companies like Safaricom, Andela, Twiga, and dozens of startups hiring developers. Remote work for global companies is also booming.",
       dayInLife: "A typical day involves writing and reviewing code, attending stand-up meetings, debugging issues, designing system architecture, and collaborating with designers and product managers. Many developers work flexible hours and increasingly from home.",
@@ -151,6 +219,17 @@ export const CAREERS: Career[] = [
     description: "Provide essential care to patients, working on the frontlines of healthcare and wellness.",
     requirements: "KCSE: Mean Grade C+, Biology C+, Chemistry C+",
     studyTips: "Focus on biology and develop strong interpersonal and compassionate skills.",
+    roles: ["Registered Nurse", "Midwife", "Critical Care Nurse", "Community Health Nurse", "Nurse Educator"],
+    course: {
+      title: "Intro to Nursing",
+      lessons: [
+        "Why nursing is the backbone of healthcare in Kenya and globally.",
+        "KRN, KRM, BScN: choosing your nursing pathway.",
+        "Inside clinical training: what attachments are really like.",
+        "Specializations and where you can work after qualifying.",
+        "International opportunities: UK NHS, Gulf, USA, and how to qualify."
+      ]
+    },
     guide: {
       overview: "Nurses are the backbone of healthcare. They provide direct patient care, administer treatments, support doctors, and offer emotional support to patients and families. Kenya has a critical shortage of nurses, and qualified Kenyan nurses are also in high demand internationally (UK, Gulf states, USA).",
       dayInLife: "Nurses work in shifts (day, night, weekends). They take patient vitals, administer medication, dress wounds, monitor recovery, document care, and assist in procedures. The work is physically and emotionally demanding but deeply rewarding.",
@@ -168,6 +247,17 @@ export const CAREERS: Career[] = [
     description: "Modernize farming, manage food production, and innovate in sustainable agricultural practices.",
     requirements: "KCSE: Mean Grade C+",
     studyTips: "Get hands-on experience with farming or gardening. Learn about modern tech in agriculture.",
+    roles: ["Agronomist", "Agribusiness Manager", "Food Scientist", "Extension Officer", "Agritech Founder"],
+    course: {
+      title: "Intro to Agribusiness",
+      lessons: [
+        "Why agriculture is Kenya's biggest economic opportunity.",
+        "Modern farming: tech, drones, and data-driven decisions.",
+        "From farm to market: understanding value chains.",
+        "Choosing a degree: Agriculture, Agribusiness, Food Science, or Agricultural Economics.",
+        "Building a small agribusiness while still in school."
+      ]
+    },
     guide: {
       overview: "Agriculture is the backbone of Kenya's economy, employing over 40% of the population. Modern agribusiness combines farming with technology, finance, and supply chains. Careers range from agronomy and food science to agritech startups, agribusiness management, and export trading.",
       dayInLife: "An agronomist visits farms to advise on crop management, soil testing, and pest control. An agribusiness manager oversees operations, finances, and market access. A food scientist works in labs developing new products or improving processing. Many roles involve fieldwork combined with office and lab time.",
@@ -185,6 +275,17 @@ export const CAREERS: Career[] = [
     description: "Manage companies, analyze markets, and handle investments to drive economic growth.",
     requirements: "KCSE: Mean Grade C+, Maths C+",
     studyTips: "Learn basic accounting, follow business news, and understand how markets work.",
+    roles: ["Accountant", "Financial Analyst", "Marketing Manager", "Entrepreneur", "Investment Banker"],
+    course: {
+      title: "Intro to Business & Finance",
+      lessons: [
+        "What business and finance careers actually look like in Kenya.",
+        "Money basics: how income, expenses, savings, and investing work.",
+        "Reading a business: revenue, profit, and how companies make money.",
+        "B.Com vs CPA vs ACCA vs CFA: choosing your professional path.",
+        "Side hustles and starting your own business while still studying."
+      ]
+    },
     guide: {
       overview: "Business and finance professionals run, fund, and grow organizations of every size. Kenya's expanding financial sector, vibrant SME ecosystem, and integration with regional and global markets make this one of the broadest career paths - covering accounting, banking, marketing, entrepreneurship, and investment.",
       dayInLife: "A finance analyst spends time in spreadsheets and meetings analyzing performance. A marketer plans campaigns and tracks engagement. An accountant prepares statements and ensures compliance. An entrepreneur juggles everything. Most roles involve a mix of analysis, communication, and decision-making.",

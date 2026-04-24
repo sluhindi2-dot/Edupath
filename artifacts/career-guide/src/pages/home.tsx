@@ -1,8 +1,11 @@
 import { Header } from "@/components/layout/header";
 import { Hero } from "@/components/sections/hero";
+import { Profile } from "@/components/sections/profile";
 import { Careers } from "@/components/sections/careers";
 import { Recommender } from "@/components/sections/recommender";
 import { Scholarships } from "@/components/sections/scholarships";
+import { Courses } from "@/components/sections/courses";
+import { Stats } from "@/components/sections/stats";
 
 export function Footer() {
   return (
@@ -30,7 +33,10 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <Profile />
+        <Stats />
         <Careers />
+        <Courses />
         <Recommender />
         <Scholarships />
       </main>

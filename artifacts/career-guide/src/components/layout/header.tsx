@@ -13,8 +13,10 @@ export function Header() {
           </span>
         </Link>
         <nav className="hidden md:flex gap-6 text-sm font-medium">
-          <a href="#careers" className="text-muted-foreground hover:text-foreground transition-colors">Explore Careers</a>
-          <a href="#recommender" className="text-muted-foreground hover:text-foreground transition-colors">Find a University</a>
+          <a href="#profile" className="text-muted-foreground hover:text-foreground transition-colors">Profile</a>
+          <a href="#careers" className="text-muted-foreground hover:text-foreground transition-colors">Careers</a>
+          <a href="#courses" className="text-muted-foreground hover:text-foreground transition-colors">Courses</a>
+          <a href="#recommender" className="text-muted-foreground hover:text-foreground transition-colors">Universities</a>
           <a href="#scholarships" className="text-muted-foreground hover:text-foreground transition-colors">Scholarships</a>
         </nav>
       </div>

@@ -7,6 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { trackActivity } from "@/hooks/use-profile";
 
 export function Recommender() {
   const [career, setCareer] = useState<string>("");
@@ -42,6 +43,7 @@ export function Recommender() {
     });
 
     setResults(matches);
+    trackActivity({ type: "recommendation-run" });
   };
 
   return (

@@ -25,3 +25,18 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Career Guide artifact (`artifacts/career-guide`)
+
+Frontend-only React + Vite + Tailwind v4 + shadcn app for Kenyan KCSE graduates.
+
+Sections (rendered in `src/pages/home.tsx`): Hero, Profile, Stats, Careers, Courses, Recommender, Scholarships.
+
+- `src/data/index.ts` — `CAREERS` (each has `roles`, `course`, and full `guide`), `UNIVERSITIES`, `SCHOLARSHIPS`, `GRADES`.
+- `src/hooks/use-profile.ts` — localStorage-backed `useProfile`, `useStats`, `useCourseProgress`, `trackActivity`. Keys: `careerguide.profile.v1`, `careerguide.stats.v1`, `careerguide.progress.v1`. Custom event `careerguide:storage` syncs hooks across components.
+- `src/lib/career-pdf.ts` — `generateCareerGuidePdf` builds a multi-page PDF guide via `jspdf`.
+- `src/components/sections/profile.tsx` — name / KCSE grade / interest form.
+- `src/components/sections/courses.tsx` — featured micro-course matched to user's interest, plus other course tiles.
+- `src/components/sections/stats.tsx` — activity dashboard tiles fed by `trackActivity` calls.
+
+Typecheck: `pnpm --filter @workspace/career-guide run typecheck`.
